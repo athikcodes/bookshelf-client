@@ -15,6 +15,7 @@ import BookDetailsPage from "../Components/BookDetailsPage";
 import { AuthContext } from "../context/AuthContext";
 import { use, useContext } from "react";
 import BookDetailsWrapper from "../Components/BookDetailsWrapper";
+import PrivateRoutes from "../Components/PrivateRoutes";
 
 
 const router = createBrowserRouter([
@@ -38,23 +39,31 @@ const router = createBrowserRouter([
         },
         {
             path:"/addBook",
-            element:<AddBook></AddBook>
+            element:<PrivateRoutes>
+                    <AddBook></AddBook>
+                    </PrivateRoutes>
         },
         {
             path: "/updateBook/:id",
             loader: ({ params }) =>
             fetch(`https://bookshelf-code-server.vercel.app/books/${params.id}`),
 
-            element:<UpdateBook></UpdateBook>
+            element:<PrivateRoutes>
+                <UpdateBook></UpdateBook>
+            </PrivateRoutes>
         },
 
         {
             path:"/myBook",
-            element:<MyBook></MyBook>
+            element:<PrivateRoutes>
+                <MyBook></MyBook>
+            </PrivateRoutes>
         },
         {
             path:"/profile",
-            element:<Profile></Profile>
+            element:<PrivateRoutes>
+                <Profile></Profile>
+            </PrivateRoutes>
         },
         {
             path:"/signIn",
