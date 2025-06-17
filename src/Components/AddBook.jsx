@@ -15,10 +15,12 @@ const AddBook = () => {
     book_overview: "",
   });
 
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -29,7 +31,6 @@ const AddBook = () => {
     }
 
     try {
-      // Get Firebase ID token for Authorization header
       const token = await getFreshToken();
 
       const newBook = {
@@ -45,12 +46,12 @@ const AddBook = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,  // <-- Add token here!
+          Authorization: `Bearer ${token}`, 
         },
         body: JSON.stringify(newBook),
       });
-
       const data = await res.json();
+
 
       if (data.insertedId) {
         Swal.fire("Success!", "Book added to your shelf.", "success");
@@ -72,29 +73,21 @@ const AddBook = () => {
     }
   };
 
+
   return (
     <div className="max-w-3xl mx-auto mt-10 p-6 bg-white shadow rounded">
       <h2 className="text-2xl font-semibold mb-6 text-center">Add a New Book</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <input
-          name="book_title"
-          onChange={handleChange}
-          value={formData.book_title}
+        <input name="book_title" onChange={handleChange} value={formData.book_title}
           type="text"
           placeholder="Book Title"
           required
-          className="input input-bordered w-full"
-        />
+          className="input input-bordered w-full"/>
 
-        <input
-          name="cover_photo"
-          onChange={handleChange}
-          value={formData.cover_photo}
-          type="text"
+        <input name="cover_photo" onChange={handleChange} value={formData.cover_photo} type="text"
           placeholder="Cover Photo URL"
           required
-          className="input input-bordered w-full"
-        />
+          className="input input-bordered w-full"/>
 
         <input
           name="book_author"
@@ -103,25 +96,18 @@ const AddBook = () => {
           type="text"
           placeholder="Book Author"
           required
-          className="input input-bordered w-full"
-        />
+          className="input input-bordered w-full"/>
 
-        <input
-          name="total_page"
-          onChange={handleChange}
+        <input name="total_page" onChange={handleChange}
           value={formData.total_page}
-          type="number"
-          placeholder="Total Pages"
+          type="number" placeholder="Total Pages"
           required
-          className="input input-bordered w-full"
-        />
+          className="input input-bordered w-full"/>
 
-        <select
-          name="book_category"
+        <select name="book_category"
           onChange={handleChange}
           value={formData.book_category}
-          className="select select-bordered w-full"
-        >
+          className="select select-bordered w-full">
           <option>Fiction</option>
           <option>Non-Fiction</option>
           <option>Fantasy</option>
@@ -131,8 +117,7 @@ const AddBook = () => {
           name="reading_status"
           onChange={handleChange}
           value={formData.reading_status}
-          className="select select-bordered w-full"
-        >
+          className="select select-bordered w-full">
           <option>Want-to-Read</option>
           <option>Reading</option>
           <option>Read</option>
@@ -145,25 +130,20 @@ const AddBook = () => {
           placeholder="Book Overview"
           className="textarea textarea-bordered w-full"
           rows="4"
-          required
-        ></textarea>
+          required> </textarea>
 
-        <input
-          type="text"
-          value={user?.displayName || ""}
-          readOnly
-          className="input input-bordered w-full bg-gray-100"
-        />
+        <input type="text" value={user?.displayName || ""} readOnly
+          className="input input-bordered w-full bg-gray-100"/>
         <input
           type="email"
           value={user?.email || ""}
           readOnly
-          className="input input-bordered w-full bg-gray-100"
-        />
+          className="input input-bordered w-full bg-gray-100" />
 
         <button type="submit" className="btn btn-primary w-full">
-          Add Book
+        Add Book
         </button>
+        
       </form>
     </div>
   );

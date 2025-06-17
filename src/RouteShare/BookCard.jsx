@@ -4,16 +4,16 @@ import { Link } from 'react-router-dom';
 
 
 const BookCard = ({boo}) => {
-    const {_id,title,upvotes,category,coverPhoto,author,readingStatus}=boo
+    const {_id,title,upvotes,category,coverPhoto,author}=boo
     return (
-        <div className="card flex justify-center text-center   w-72 pt-3 m-auto shadow-lg">
+        <div className="card flex justify-center text-center   w-72 pt-3 m-auto shadow-lg mt-12">
   <div className="">
 
     <figure>
     <img className='w-50 h-60 '
       src={coverPhoto}
-      alt="Shoes" />
-  </figure>
+      alt="Shoes" /> </figure>
+      
     <div className='text-center mt-3'>
     <h2 className=""><strong>Card Title</strong> : {title}</h2>
     <p><strong>author: </strong>{author}</p>

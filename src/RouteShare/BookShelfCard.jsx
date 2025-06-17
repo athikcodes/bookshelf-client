@@ -46,7 +46,7 @@ const BookShelfCard = ({ books }) => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
         {
-        filteredBooks.length > 0 ? (
+          filteredBooks.length > 0 ? (
           filteredBooks.map((book) => <BookCard key={book._id} boo={book} />)) : ( <p className="text-center col-span-3">No   books found.</p>) }
 
       </div>
