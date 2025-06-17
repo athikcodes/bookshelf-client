@@ -5,7 +5,7 @@ const FeaturedCategories = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:3000/book-categories')
+    fetch('https://bookshelf-code-server.vercel.app/book-categories')
       .then(res => res.json())
       .then(data => setCategories(data))
       .catch(err => console.error('Failed to load categories', err));

@@ -14,7 +14,7 @@ function BookDetailsPage({ user, token }) {
     setLoading(true);
 
     axios
-      .get(`http://localhost:3000/books/${bookId}`)
+      .get(`https://bookshelf-code-server.vercel.app/books/${bookId}`)
       .then((res) => {
         setBook(res.data);
         setLoading(false);
@@ -36,7 +36,7 @@ function BookDetailsPage({ user, token }) {
 
   try {
     const res = await axios.post(
-      `http://localhost:3000/books/${bookId}/upvote`,
+      `https://bookshelf-code-server.vercel.app/books/${bookId}/upvote`,
       {},
       
     );
@@ -61,7 +61,7 @@ function BookDetailsPage({ user, token }) {
 
     try {
       const res = await axios.post(
-        `http://localhost:3000/books/${bookId}/review`,
+        `https://bookshelf-code-server.vercel.app/books/${bookId}/review`,
         {
           user_id: user.uid,
           user_name: user.displayName || user.email,
@@ -88,7 +88,7 @@ function BookDetailsPage({ user, token }) {
 
     try {
       const res = await axios.delete(
-        `http://localhost:3000/books/${bookId}/review`,
+        `https://bookshelf-code-server.vercel.app/books/${bookId}/review`,
         {
           headers: { Authorization: `Bearer ${token}` },
           data: { user_id: user.uid },

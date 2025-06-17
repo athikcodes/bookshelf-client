@@ -4,7 +4,7 @@ const PopularsBooks = () => {
   const [books, setBooks] = useState([]);
 
   useEffect(() => {
-    fetch('http://localhost:3000/popular-books')
+    fetch('https://bookshelf-code-server.vercel.app/popular-books')
       .then(res => res.json())
       .then(data => setBooks(data))
       .catch(err => console.error('Failed to fetch popular books', err));

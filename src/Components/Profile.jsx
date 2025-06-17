@@ -25,7 +25,7 @@ const Profile = () => {
       if (user?.email) {
         try {
           const token = await getFreshToken(); 
-          const res = await fetch(`http://localhost:3000/my-books?email=${user.email}`, {
+          const res = await fetch(`https://bookshelf-code-server.vercel.app/my-books?email=${user.email}`, {
             headers: {
               Authorization: `Bearer ${token}`,  // <-- Token add here
             },

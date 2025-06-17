@@ -1,34 +1,44 @@
 import React, { useEffect, useState } from 'react';
 import { AuthContext } from './AuthContext';
-import { createUserWithEmailAndPassword, getIdToken, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut } from 'firebase/auth';
+import { 
+  createUserWithEmailAndPassword, 
+  getIdToken, 
+  GoogleAuthProvider, 
+  onAuthStateChanged, 
+  signInWithEmailAndPassword, 
+  signInWithPopup, 
+  signOut 
+} from 'firebase/auth';
 import { auth } from '../firebase/firebase.init';
 
-const AuthProvider = ({children}) => {
-    const [loading, setLoading]=useState(true);
-    const [user, setUser] = useState(null)
+const AuthProvider = ({ children }) => {
+  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState(null);
 
-    const GoogleProvider = new GoogleAuthProvider()
+  const GoogleProvider = new GoogleAuthProvider();
 
-    const createUser = (email, password)=> {
-        setLoading(true);
-        return createUserWithEmailAndPassword(auth,email,password)
-    }
-    const signUser = (email,password)=>{
-        setLoading(true)
-        return signInWithEmailAndPassword(auth,email,password)
-    }
-    const singOut=()=>{
-        setLoading(true)
-        return signOut(auth)
-    }
+  const createUser = (email, password) => {
+    setLoading(true);
+    return createUserWithEmailAndPassword(auth, email, password);
+  };
 
-    const signInWithGoogle = ()=>{
-         setLoading(true)
-         return signInWithPopup(auth,GoogleProvider);
-    }
+  const signUser = (email, password) => {
+    setLoading(true);
+    return signInWithEmailAndPassword(auth, email, password);
+  };
 
-    useEffect(() => {
-    const unsubscribe = auth.onAuthStateChanged(async (firebaseUser) => {
+  const signOutUser = () => {
+    setLoading(true);
+    return signOut(auth);
+  };
+
+  const signInWithGoogle = () => {
+    setLoading(true);
+    return signInWithPopup(auth, GoogleProvider);
+  };
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
         setUser({
           uid: firebaseUser.uid,
@@ -39,12 +49,13 @@ const AuthProvider = ({children}) => {
       } else {
         setUser(null);
       }
+      setLoading(false);
     });
 
     return () => unsubscribe();
   }, []);
 
-  const logout = () => auth.signOut();
+  const logout = () => signOut(auth);
 
   const getFreshToken = async () => {
     const currentUser = auth.currentUser;
@@ -55,23 +66,23 @@ const AuthProvider = ({children}) => {
     }
   };
 
-    const authInfo ={
-        createUser,
-        signUser,
-        singOut,
-        signInWithGoogle,
-        loading,
-        user,
-        setUser,
-        logout,
-        getFreshToken
-    }
-    
-    return (
-        <AuthContext value={authInfo}>
-            {children}
-        </AuthContext>
-    );
+  const authInfo = {
+    createUser,
+    signUser,
+    signOutUser,
+    signInWithGoogle,
+    loading,
+    user,
+    setUser,
+    logout,
+    getFreshToken,
+  };
+
+  return (
+    <AuthContext.Provider value={authInfo}>
+      {children}
+    </AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;

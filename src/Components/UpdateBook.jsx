@@ -20,7 +20,7 @@ const UpdateBook = () => {
       overview: form.overview.value,
     };
 
-    fetch(`http://localhost:3000/books/${_id}`, {
+    fetch(`https://bookshelf-code-server.vercel.app/books/${_id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(UpdateBookshelf)

@@ -17,7 +17,7 @@ const MyBook = () => {
         try {
           const token = await getFreshToken(); 
 
-          const res = await fetch(`http://localhost:3000/my-books?email=${user.email}`, {
+          const res = await fetch(`https://bookshelf-code-server.vercel.app/my-books?email=${user.email}`, {
             headers: {
               'Authorization': `Bearer ${token}`,   
             },
@@ -49,7 +49,7 @@ const MyBook = () => {
       if (result.isConfirmed) {
         try {
           const token = await getFreshToken(); 
-          const res = await fetch(`http://localhost:3000/my-books/${bookId}`, {
+          const res = await fetch(`https://bookshelf-code-server.vercel.app/my-books/${bookId}`, {
             method: 'DELETE',
             headers: {
               'Authorization': `Bearer ${token}`,  // <-- ekhane token boshano holo

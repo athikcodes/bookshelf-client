@@ -18,7 +18,7 @@ const Bookshelf = () => {
         // ✅ Use Firebase modular function to get ID token
         const token = await getFreshToken(); 
 
-        const res = await fetch('http://localhost:3000/books', {
+        const res = await fetch('https://bookshelf-code-server.vercel.app/books', {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
