@@ -12,7 +12,7 @@ const PopularsBooks = () => {
 
   return (
     <div>
-      <h2 className='text-center mt-10 text-4xl'>Popular Books</h2>
+      <h2 className='text-center mt-10 text-4xl'>📚Popular Books📚</h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
         {books.map(book => (
           <div key={book._id} className="p-3 shadow-md rounded max-w-11/12 m-auto">

@@ -13,8 +13,8 @@ const FeaturedCategories = () => {
 
   return (
     <div>
-      <h2 className="text-3xl font-bold mb-6 text-center">📚 Featured Categories</h2>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <h2 className="text-3xl font-bold mb-6 text-center mt-11">📓 Featured Categories 📓</h2>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-11/12 m-auto">
         {categories.map((cat, index) => (
           <motion.div
             key={cat._id}
