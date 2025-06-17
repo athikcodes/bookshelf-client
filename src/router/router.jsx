@@ -1,0 +1,72 @@
+import {
+  createBrowserRouter,
+  RouterProvider,
+} from "react-router";
+import RootLayouts from "../Layouts/RootLayouts";
+import Home from "../Components/Home/Home";
+import Bookshelf from "../Components/Bookshelf";
+import AddBook from "../Components/AddBook";
+import UpdateBook from "../Components/UpdateBook";
+import MyBook from "../Components/MyBook";
+import Profile from "../Components/Profile";
+import SignIn from "../Components/SignInUp/SignIn";
+import SignUp from "../Components/SignInUp/SignUp";
+import BookDetailsPage from "../Components/BookDetailsPage";
+import { AuthContext } from "../context/AuthContext";
+import { use, useContext } from "react";
+import BookDetailsWrapper from "../Components/BookDetailsWrapper";
+
+
+const router = createBrowserRouter([
+ 
+
+  {
+    path: "/",
+    element: <RootLayouts></RootLayouts>,
+    children:[
+        {
+            index:true,
+            element:<Home></Home>
+        },
+        {
+            path:"/bookShelf",
+            element:<Bookshelf></Bookshelf>
+        },
+        {
+            path:'/bookDetails/:id',
+            element:<BookDetailsWrapper></BookDetailsWrapper>
+        },
+        {
+            path:"/addBook",
+            element:<AddBook></AddBook>
+        },
+        {
+            path: "/updateBook/:id",
+            loader: ({ params }) =>
+            fetch(`http://localhost:3000/books/${params.id}`),
+
+            element:<UpdateBook></UpdateBook>
+        },
+
+        {
+            path:"/myBook",
+            element:<MyBook></MyBook>
+        },
+        {
+            path:"/profile",
+            element:<Profile></Profile>
+        },
+        {
+            path:"/signIn",
+            element:<SignIn></SignIn>
+        },
+        {
+            path:"/signUp",
+            element:<SignUp></SignUp>
+        },
+    ]
+  },
+]);
+
+
+export default router;
