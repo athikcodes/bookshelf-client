@@ -3,8 +3,7 @@ import { NavLink } from 'react-router';
 import { AuthContext } from '../context/AuthContext';
 
 const Navbar = () => {
-
-  const {user,singOut}= use(AuthContext);
+const {user,singOut}= use(AuthContext);
 
   const handleSignOut =()=>{
        singOut()
@@ -38,6 +37,7 @@ const Navbar = () => {
         {
             share
         }
+        
       </ul>
     </div>
     <img src="https://i.ibb.co/h1BZby3B/pngtree-open-book-logo-png-image-15366757.png" alt="" className='w-21 '  />

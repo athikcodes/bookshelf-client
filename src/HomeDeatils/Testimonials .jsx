@@ -35,22 +35,20 @@ const Testimonials = () => {
         {testimonials.map(({ id, name, photo, comment, role }) => (
           <div
             key={id}
-            className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-500 ease-in-out"
-          >
+            className="bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-shadow duration-500 ease-in-out">
             <div className="flex items-center mb-6 space-x-5">
-              <img
-                src={photo}
-                alt={name}
-                className="w-16 h-16 rounded-full object-cover border-4 border-indigo-500"
-              />
+              <img src={photo} alt={name} className="w-16 h-16 rounded-full object-cover border-4 border-indigo-500"/>
+
               <div>
                 <h3 className="text-xl font-semibold text-indigo-700">{name}</h3>
                 <p className="text-sm text-indigo-400 italic">{role}</p>
               </div>
             </div>
+
             <p className="text-gray-700 text-lg leading-relaxed relative before:absolute before:-left-4 before:-top-3 before:text-indigo-400 before:text-5xl before:content-['“'] before:font-serif before:opacity-20">
               {comment}
             </p>
+            
           </div>
         ))}
       </div>

@@ -23,7 +23,8 @@ const Footer = () => {
           </p>
         </div>
 
-        {/* Contact Details */}
+        
+
         <div className="text-center md:text-left space-y-3">
           <h2 className="text-xl font-semibold border-b-2 border-pink-500 inline-block pb-1 mb-3">
             Contact Us
@@ -33,7 +34,8 @@ const Footer = () => {
           <p>Address: 123 Book St, Dhaka, Bangladesh</p>
         </div>
 
-        {/* Terms & Social Links */}
+        
+        
         <div className="text-center md:text-left space-y-6">
           <div>
             <h2 className="text-xl font-semibold border-b-2 border-pink-500 inline-block pb-1 mb-3">
@@ -67,7 +69,7 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Bottom copyright */}
+      
       <div className="mt-10 border-t border-gray-700 pt-6 text-center text-gray-400 text-sm select-none">
         &copy; {new Date().getFullYear()} BookNest. All rights reserved.
       </div>

@@ -64,7 +64,18 @@ const AuthProvider = ({ children }) => {
     } else {
       throw new Error('User not authenticated');
     }
+
   };
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-screen bg-white">
+      <div className="animate-spin rounded-full h-16 w-16 border-b-4 border-green-500"></div>
+    </div>
+    );
+  };
+
+ 
 
   const authInfo = {
     createUser,

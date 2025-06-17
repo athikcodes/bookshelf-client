@@ -1,13 +1,13 @@
-import React from 'react';
+  import React from 'react';
 
-import { Autoplay, Navigation, Pagination } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react'; 
+  import { Autoplay, Navigation, Pagination } from 'swiper/modules';
+  import { Swiper, SwiperSlide } from 'swiper/react'; 
 
 
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import './HomeCss.css' ;
+  import 'swiper/css';
+  import 'swiper/css/navigation';
+  import 'swiper/css/pagination';
+  import './HomeCss.css' ;
 const HomeSlider = () => {
       const slides = [
   {
@@ -40,24 +40,26 @@ const HomeSlider = () => {
                 pagination={{ clickable: true }}
                 autoplay={{ delay: 3000 }}
                 loop={true}
-                className="mySwiper"
-    >
-      {slides.map((slide) => (
+                className="mySwiper">
+
+      {
+      slides.map((slide) => (
         <SwiperSlide key={slide.id}>
           <div
             className="slide text-center"
             style={{
               backgroundImage: `url(${slide.imageUrl})`,
-            }}
-          >
-            <div className="slide-content">
+            }}>
+
+              <div className="slide-content">
               <h2>{slide.title}</h2>
               <p>{slide.description}</p>
               
             </div>
           </div>
         </SwiperSlide>
-      ))}
+        
+      )) }
     </Swiper>
         </div>
     );
