@@ -16,6 +16,7 @@ import { AuthContext } from "../context/AuthContext";
 import { use, useContext } from "react";
 import BookDetailsWrapper from "../Components/BookDetailsWrapper";
 import PrivateRoutes from "../Components/PrivateRoutes";
+import NotFound from "../Components/NotFound";
 
 
 const router = createBrowserRouter([
@@ -73,6 +74,10 @@ const router = createBrowserRouter([
             path:"/signUp",
             element:<SignUp></SignUp>
         },
+       {
+        path:'*',
+        element:<NotFound></NotFound>
+       }
     ]
   },
 ]);
