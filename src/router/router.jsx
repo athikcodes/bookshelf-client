@@ -32,7 +32,9 @@ const router = createBrowserRouter([
         },
         {
             path:"/bookShelf",
-            element:<Bookshelf></Bookshelf>
+            element:<PrivateRoutes>
+                <Bookshelf></Bookshelf>
+            </PrivateRoutes>
         },
         {
             path:'/bookDetails/:id',

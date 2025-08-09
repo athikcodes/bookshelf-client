@@ -57,6 +57,7 @@ const AuthProvider = ({ children }) => {
 
   const logout = () => signOut(auth);
 
+
   const getFreshToken = async () => {
     const currentUser = auth.currentUser;
     if (currentUser) {
@@ -66,6 +67,7 @@ const AuthProvider = ({ children }) => {
     }
 
   };
+
 
   if (loading) {
     return (
@@ -83,6 +85,7 @@ const AuthProvider = ({ children }) => {
     signOutUser,
     signInWithGoogle,
     loading,
+    setLoading,
     user,
     setUser,
     logout,

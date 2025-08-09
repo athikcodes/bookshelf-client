@@ -1,9 +1,9 @@
 import React, { use } from 'react';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import { AuthContext } from '../context/AuthContext';
 
 const Navbar = () => {
-const {user,signOutUser}= use(AuthContext);
+const {user, signOutUser}= use(AuthContext);
 
   const handleSignOut = () => {
   signOutUser()
@@ -21,16 +21,16 @@ const {user,signOutUser}= use(AuthContext);
     {/* <li><NavLink to='/bookDetails/:id'>BookDetails </NavLink></li> */}
     <li><NavLink to='/addBook'>AddBooks </NavLink></li>
     <li><NavLink to='/myBook'>MyBooks </NavLink></li>
-    <li><NavLink to='/updateBook/:id'>UpdateBooks </NavLink></li>
+    {/* <li><NavLink to='/updateBook/:id'>UpdateBooks </NavLink></li> */}
     <li><NavLink to='/profile'>Profile </NavLink></li>
     </>
 
     return (
-        <div className=' w-full'>
-          <div className="navbar  shadow-sm">
+        <div className=' w-full h-22 shadow-sm bg-base-100'>
+          <div className="navbar max-w-11/12 m-auto">
 
     <div className="navbar-start dropdown">
-    <div className="">
+    <div>
       <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
       </div>
@@ -43,7 +43,7 @@ const {user,signOutUser}= use(AuthContext);
 
       </ul>
     </div>
-    <img src="https://i.ibb.co/h1BZby3B/pngtree-open-book-logo-png-image-15366757.png" alt="" className='w-21 '  />
+    <img src="https://i.ibb.co/h1BZby3B/pngtree-open-book-logo-png-image-15366757.png" alt="" className='w-20 '  />
   </div>
   <div className="navbar-center hidden lg:flex">
     <ul className="menu menu-horizontal px-1">
@@ -53,17 +53,25 @@ const {user,signOutUser}= use(AuthContext);
     </ul>
   </div>
   <div className="navbar-end ">
-    {
-      user ? <button className='cursor-pointer' onClick={handleSignOut}>signOut</button> : 
-      <> 
-      <NavLink to='/signIn' className="btn">SignIn</NavLink>
-      <NavLink to='/signUp' className='btn ml-2'>SignUp</NavLink>
-      </>
-    }
-  </div>
+    {user ? (
+          <>
+            {/* Profile pic with tooltip */}
+            <div className="tooltip tooltip-bottom mr-2" data-tip={  user.email || user.displayName}>
+              <img
+                src={user.photoURL || "https://i.ibb.co.com/gbvWD1zk/lilly-rum-iy-KVGRu79-G4-unsplash.jpg"}
+                alt="User Avatar"
+                className="w-10 h-10 rounded-full border-1 border-green-300 cursor-pointer"
+              />
+            </div>
+            <button onClick={handleSignOut} className="btn bg-blue-500 btn-sm text-sm py-4">LogOut</button>
+          </>
+        ) : (
+          <Link to="/signIn" className="btn bg-blue-500 btn-sm text-sm py-4">Login</Link>
+        )}
+    </div>
   
 </div>
-        </div>
+</div>
     );
 };
 

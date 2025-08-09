@@ -1,9 +1,14 @@
 import React, { use } from 'react';
 
 import { AuthContext } from '../context/AuthContext';
+import { useLocation, useNavigate } from 'react-router';
 
 const SocialLogin = () => {
     const {signInWithGoogle}=use(AuthContext)
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const from = location.state?.from || '/' ;
 
     const handleSocialLogin =()=>{
         signInWithGoogle()
@@ -12,6 +17,7 @@ const SocialLogin = () => {
         }).catch(error=>{
             console.log(error)
         })
+        navigate(from)
             
         
     }

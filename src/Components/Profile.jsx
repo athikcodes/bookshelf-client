@@ -94,8 +94,8 @@ const Profile = () => {
           className="w-20 h-20 rounded-full object-cover"/>
 
         <div>
-          <p className="font-semibold text-lg">{user.name || 'John Doe'}</p>
-          <p className="text-gray-600">{user.email || 'johndoe@example.com'}</p>
+          <p className="font-semibold text-lg">{user.displayName || 'athik rahman'}</p>
+          <p className="text-gray-600">{user.email || 'programing@example.com'}</p>
         </div>
       </div>
 

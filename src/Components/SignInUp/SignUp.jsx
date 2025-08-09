@@ -1,5 +1,5 @@
 import React, { use } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { AuthContext } from '../../context/AuthContext';
 import { auth } from '../../firebase/firebase.init';
 import Swal from 'sweetalert2';
@@ -8,6 +8,10 @@ import SocialLogin from '../../Shared/SocialLogin';
 const SignUp = () => {
     const {createUser} = use(AuthContext)
     const { setUser}=use(AuthContext)
+    const navigate = useNavigate();
+    const location = useLocation();
+
+    const from = location.state?.from || '/' ;
 
     const handleSubmit=e=> {
         e.preventDefault();
@@ -38,10 +42,11 @@ const SignUp = () => {
             setUser(currentUser)
             if(currentUser.accessToken){
                 Swal.fire({
-                title: "Oh great signup successfully",
+                title: "Oww great signup successfully",
                 icon: "success",
                 draggable: true
                 });
+                navigate(from)
             }
             
         })
@@ -49,6 +54,7 @@ const SignUp = () => {
             const errorCode = error.code;
             const errorMessage = error.message;
             console.log(errorCode,errorMessage)
+            
             
         });
 
