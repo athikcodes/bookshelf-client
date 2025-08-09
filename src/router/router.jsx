@@ -67,7 +67,7 @@ const router = createBrowserRouter([
             </PrivateRoutes>
         },
         {
-            path:"/signIn",
+            path:"/signin",
             element:<SignIn></SignIn>
         },
         {

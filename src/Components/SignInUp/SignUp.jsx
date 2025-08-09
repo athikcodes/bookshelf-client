@@ -74,7 +74,7 @@ const SignUp = () => {
                     </div>
                     <div>
                         <label htmlFor="email" className="block mb-2 text-sm">Email address</label>
-                        <input type="email" name="email" id="email" placeholder="athik@hossain.com" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800" />
+                        <input type="email" name="email" id="email" placeholder="Your Email here" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800" />
                     </div>
                     <div>
                         <div className="flex justify-between mb-2">
@@ -84,12 +84,12 @@ const SignUp = () => {
                         <input type="password" name="password" id="password" placeholder="*****" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800" />
                     </div>
                 </div>
-                <div className="space-y-2">
-                    <div>
-                        <button type="submit" className="w-full px-8 py-3 font-semibold rounded-md dark:bg-violet-600 dark:text-gray-50 cursor-pointer">Sign up</button>
+                <div>
+                    <div className='-mt-4'>
+                        <button type="submit" className="w-full px-8 py-3 font-semibold rounded-md bg-violet-600 dark:text-gray-50 cursor-pointer">Sign up</button>
                     </div>
-                    <p className="px-6 text-sm text-center dark:text-gray-600">Already have an account?
-                        <Link to='/signIn' className="hover:underline dark:text-violet-600 text-blue-500"> Sign in</Link>.
+                    <p className="px-6 text-sm text-center dark:text-gray-600 mt-1">Already have an account?
+                        <Link to='/signin' className="text-sm font-bold text-blue-400 ml-1 cursor-pointer"> Sign in</Link>.
                     </p>
                 </div>
             </form>

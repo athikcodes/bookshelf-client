@@ -18,7 +18,7 @@ const SocialLogin = () => {
     return (
         
         <div>
-            <div className="divider white">OR</div>
+            <div className="divider white ">OR</div>
            
             <div className='flex justify-center text-center'>
                 <button onClick={handleSocialLogin} className="btn  bg-white text-black border-[#e5e5e5]">

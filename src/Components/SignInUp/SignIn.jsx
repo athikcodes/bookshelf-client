@@ -38,9 +38,7 @@ const SignIn = () => {
     }
     return (
         <div>
-            <div className='flex items-center justify-center'>
-            <Lottie style={{width:"200px"}} animationData={signInLottie}></Lottie>
-            </div>
+            
             <div className="flex m-auto mt-6 flex-col max-w-md p-6 rounded-md sm:p-10 bg-black text-white">
                  
             <div className="mb-8 text-center">
@@ -51,29 +49,25 @@ const SignIn = () => {
                 <div className="space-y-4">
                     <div>
                         <label htmlFor="email" className="block mb-2 text-sm">Email address</label>
-                        <input type="email" name="email" id="email" placeholder="athik@hossain.com" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800" />
+                        <input type="email" name="email" id="email" placeholder="Your Email Here" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800" />
                     </div>
-                    <div>
-                        <div className="flex justify-between mb-2">
-                            <label htmlFor="password" className="text-sm">Password</label>
-                            <a rel="noopener noreferrer" href="#" className="text-xs hover:underline dark:text-gray-600">Forgot password?</a>
-                        </div>
+                    <div className='mt-5'>
+                        <label htmlFor="password" className="block mb-2 text-sm">Password</label>
                         <input type="password" name="password" id="password" placeholder="*****" className="w-full px-3 py-2 border rounded-md dark:border-gray-300 dark:bg-gray-50 dark:text-gray-800" />
                     </div>
                 </div>
                 <div className="space-y-2">
                     <div>
-                        <button type="submit" className="w-full px-8 py-3 font-semibold rounded-md dark:bg-violet-600 dark:text-gray-50 cursor-pointer">Sign in</button>
+                        <button type="submit" className="w-full px-8 py-3 font-semibold rounded-md bg-violet-600 text-gray-100 cursor-pointer">Sign in</button>
                     </div>
                     <p className="px-6 text-sm text-center dark:text-gray-600">Don't have an account yet?
-                        <Link to='/signUp' className="hover:underline dark:text-violet-600 text-blue-500"> Sign up</Link>.
+                        <Link to='/signUp' className="text-sm font-bold text-blue-400 ml-1"> Sign Up</Link>
                     </p>
                 </div>
                 <SocialLogin></SocialLogin>
             </form>
         
         </div>
-            
         </div>
     );
 };
