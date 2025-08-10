@@ -12,31 +12,26 @@ const BookCard = ({ book }) => {
   } = book;
 
   return (
-    <div className="card flex justify-center text-center w-72 pt-3 m-auto shadow-lg mt-12">
+    <div className="card flex justify-center text-center w-73 pt-3 m-auto shadow-lg mt-12 bg-white">
       <div>
         <figure>
-          <img className="w-50 h-60" src={coverPhoto} alt={title} />
+          <img className="w-67 h-61 rounded" src={coverPhoto} alt={title} />
         </figure>
 
-        <div className="text-center mt-3">
-          <h2>
-            <strong>Card Title</strong> : {title}
+        <div className="text-center mt-6">
+          <h2 className='font-semibold'>
+            {title}
           </h2>
-          <p>
-            <strong>author: </strong>
+          <p className='mt-1.5'>
             {author}
           </p>
-          <p>
-            <strong>category: </strong>
+          <p className='mt-0.5'>
+            <strong> </strong>
             {category}
-          </p>
-          <p>
-            <strong>upvotes: </strong>
-            {upvotes}
           </p>
         </div>
       </div>
-      <Link to={`/bookDetails/${_id}`} className="btn btn-primary my-2">
+      <Link to={`/bookDetails/${_id}`} className="btn mt-5 bg-blue-50 w-67 mb-1.5 ml-3">
         View Page
       </Link>
     </div>

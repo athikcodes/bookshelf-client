@@ -12,29 +12,31 @@ const MyBook = () => {
 
   
   useEffect(() => {
-    const fetchBooks = async () => {
-      if (user?.email) {
-        try {
-          const token = await getFreshToken(); 
+  const fetchBooks = async () => {
+    if (user?.email) {
+      try {
+        const token = await getFreshToken(); 
 
-          const res = await fetch(`https://bookshelf-code-server.vercel.app/my-books?email=${user.email}`, {
-            headers: {
-              'Authorization': `Bearer ${token}`,   
-            },
-          });
+        const res = await fetch(`https://bookshelf-code-server.vercel.app/my-books?email=${user.email}`, {
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
-          if (!res.ok) throw new Error('Failed to fetch');
-          const data = await res.json();
-          setMyBooks(Array.isArray(data) ? data : []);
-        } catch (error) {
-          setMyBooks([]);
-          console.error("Error fetching books:", error.message);
-        }
+        if (!res.ok) throw new Error('Failed to fetch');
+        const data = await res.json();
+        setMyBooks(Array.isArray(data) ? data : []);
+      } catch (error) {
+        setMyBooks([]);
+        console.error("Error fetching books:", error.message);
       }
-    };
+    }
+  };
 
-    fetchBooks();
-  }, []);
+  fetchBooks();
+}, [user]);  // <-- user এর ওপর নির্ভরশীল করতে হবে
+
 
   const handleDelete = async (bookId) => {
     Swal.fire({

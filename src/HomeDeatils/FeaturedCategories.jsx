@@ -5,11 +5,15 @@ const FeaturedCategories = () => {
   const [categories, setCategories] = useState([]);
 
   useEffect(() => {
-    fetch('https://bookshelf-code-server.vercel.app/book-categories')
-      .then(res => res.json())
-      .then(data => setCategories(data))
-      .catch(err => console.error('Failed to load categories', err));
-  }, []);
+  fetch('https://bookshelf-code-server.vercel.app/book-categories')
+    .then(res => res.json())
+    .then(data => {
+      console.log(data); // দেখার জন্য
+      setCategories(data);
+    })
+    .catch(err => console.error('Failed to load categories', err));
+}, []);
+
 
   return (
     <div>

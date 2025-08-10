@@ -24,21 +24,21 @@ const BookShelfCard = ({ books }) => {
   });
 
   return (
-    <div className="p-6 mt-5">
-      <div className="flex flex-col sm:flex-row gap-4 mb-6 justify-center">
+    <div className="p-6  bg-gray-100">
+      <div className="flex flex-col sm:flex-row gap-4 mb-6 justify-center ">
         <input
           type="text"
-          placeholder="Search by title or author"
+          placeholder="Search by title or author "
           className="input input-bordered w-full max-w-xs"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
 
         <select
-          className="select select-bordered w-full max-w-xs"
+          className="select select-bordered w-full max-w-xs cursor-pointer"
           value={readingStatus}
-          onChange={(e) => setReadingStatus(e.target.value)}
-        >
+          onChange={(e) => setReadingStatus(e.target.value)}>
+
           <option value="All">All</option>
           <option value="Read">Read</option>
           <option value="Reading">Reading</option>
@@ -46,7 +46,7 @@ const BookShelfCard = ({ books }) => {
         </select>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 ">
         {filteredBooks.length > 0 ? (
           filteredBooks.map((book) => <BookCard key={book._id} book={book} />)
         ) : (

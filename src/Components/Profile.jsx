@@ -25,8 +25,9 @@ const Profile = () => {
           const token = await getFreshToken(); 
           const res = await fetch(`https://bookshelf-code-server.vercel.app/my-books?email=${user.email}`, {
             headers: {
-              Authorization: `Bearer ${token}`,  
-            },
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
           });
           if (!res.ok) throw new Error('Failed to fetch books');
           const data = await res.json();

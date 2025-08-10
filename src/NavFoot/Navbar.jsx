@@ -60,13 +60,13 @@ const {user, signOutUser}= use(AuthContext);
               <img
                 src={user.photoURL || "https://i.ibb.co.com/gbvWD1zk/lilly-rum-iy-KVGRu79-G4-unsplash.jpg"}
                 alt="User Avatar"
-                className="w-10 h-10 rounded-full border-1 border-green-300 cursor-pointer"
+                className="w-11 h-11 rounded-full border-1 border-green-200 cursor-pointer"
               />
             </div>
-            <button onClick={handleSignOut} className="btn bg-blue-500 btn-sm text-sm py-4">LogOut</button>
+            <button onClick={handleSignOut} className="btn bg-blue-500 btn-sm text-sm py-4 text-white">LogOut</button>
           </>
         ) : (
-          <Link to="/signIn" className="btn bg-blue-500 btn-sm text-sm py-4">Login</Link>
+          <Link to="/signIn" className="btn bg-blue-500 btn-sm text-sm py-4 text-white">Login</Link>
         )}
     </div>
   
